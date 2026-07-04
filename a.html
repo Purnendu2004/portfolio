@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search Engine</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    input {
+      width: 300px;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    #results {
+      width: 300px;
+      margin: auto;
+      text-align: left;
+      border: 1px solid #ccc;
+      min-height: 50px; /* 👈 important fix */
+    }
+
+    .item {
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+      background: white;
+    }
+
+    .item:hover {
+      background: lightgray;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Search Engine</h2>
+
+<input type="text" id="searchBox" placeholder="Type something...">
+
+<div id="results"></div>
+
+<script>
+const words = ["apple", "app", "application", "banana", "bat", "cat", "dog"];
+
+const input = document.getElementById("searchBox");
+const resultsDiv = document.getElementById("results");
+
+input.addEventListener("keyup", function() {
+  let query = input.value.toLowerCase();
+
+  console.log("Typing:", query); // 👈 debug check
+
+  resultsDiv.innerHTML = "";
+
+  if (query === "") return;
+
+  let results = words.filter(word => word.startsWith(query));
+
+  console.log("Results:", results); // 👈 debug check
+
+  results.forEach(word => {
+    let div = document.createElement("div");
+    div.className = "item";
+    div.innerText = word;
+    resultsDiv.appendChild(div);
+  });
+});
+</script>
+
+</body>
+</html>
